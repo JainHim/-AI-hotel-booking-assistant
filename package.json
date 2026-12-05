@@ -1,0 +1,36 @@
+{
+  "name": "dextr",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "prestart": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "test": "tsx --test tests/engine.test.ts tests/llm-provider.test.ts tests/negotiation-flow.test.ts",
+    "test:all": "tsx tests/verify-all.ts",
+    "test:live": "tsx tests/live-runtime-verification.ts"
+  },
+  "dependencies": {
+    "@ai-sdk/google": "^4.0.64",
+    "@ai-sdk/openai": "^4.0.60",
+    "@ai-sdk/react": "^4.0.96",
+    "ai": "^7.0.93",
+    "next": "16.3.4",
+    "react": "19.2.8",
+    "react-dom": "19.2.8",
+    "zod": "^4.5.4"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.3.4",
+    "tailwindcss": "^4",
+    "tsx": "^4.23.13",
+    "typescript": "^5"
+  }
+}

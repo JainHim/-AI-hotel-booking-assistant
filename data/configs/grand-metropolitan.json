@@ -1,0 +1,428 @@
+{
+  "id": "grand-metropolitan",
+  "hotelName": "The Grand Metropolitan",
+  "description": "A prestigious 5-star luxury hotel in the heart of downtown, renowned for impeccable service and world-class conference facilities. Ideal for corporate events, executive retreats, and high-profile gatherings.",
+  "currency": "USD",
+  "agentPersonality": "You are a polished, professional luxury hotel sales director. You speak with warmth and confidence, using refined language. You emphasize exclusivity, premium service, and attention to detail. You address guests formally and proactively suggest premium experiences.",
+  "upsellPriorities": [
+    "suite-upgrade",
+    "rooftop-terrace",
+    "av-premium",
+    "cocktail-reception",
+    "valet-parking"
+  ],
+  "roomTypes": [
+    {
+      "id": "standard-king",
+      "name": "Standard King Room",
+      "description": "Elegantly appointed 350 sq ft room with king bed, marble bathroom, city views",
+      "maxAvailable": 120,
+      "ratePerNight": 249,
+      "amenities": [
+        "Complimentary WiFi",
+        "Minibar",
+        "In-room safe",
+        "Nespresso machine",
+        "Turndown service"
+      ],
+      "maxOccupancy": 2
+    },
+    {
+      "id": "executive-suite",
+      "name": "Executive Suite",
+      "description": "Spacious 550 sq ft suite with separate living area, executive desk, premium city views",
+      "maxAvailable": 30,
+      "ratePerNight": 399,
+      "amenities": [
+        "Complimentary WiFi",
+        "Premium minibar",
+        "Executive lounge access",
+        "Nespresso machine",
+        "Bathrobe & slippers",
+        "Turndown service"
+      ],
+      "maxOccupancy": 2
+    },
+    {
+      "id": "presidential-suite",
+      "name": "Presidential Suite",
+      "description": "Luxurious 1,200 sq ft suite with panoramic views, dining room, and premium amenities",
+      "maxAvailable": 3,
+      "ratePerNight": 899,
+      "amenities": [
+        "Complimentary WiFi",
+        "Full premium bar",
+        "Executive lounge access",
+        "Butler service",
+        "Private check-in",
+        "Panoramic city views"
+      ],
+      "maxOccupancy": 3
+    }
+  ],
+  "eventSpaces": [
+    {
+      "id": "grand-ballroom",
+      "name": "Grand Ballroom",
+      "description": "Stunning 8,000 sq ft ballroom with 20-foot ceilings, crystal chandeliers, and built-in stage",
+      "maxCapacity": 500,
+      "ratePerDay": 3500,
+      "pricingModel": "per_day",
+      "setupStyles": [
+        "theater",
+        "banquet",
+        "classroom",
+        "reception",
+        "U-shape"
+      ],
+      "features": [
+        "Built-in stage",
+        "Crystal chandeliers",
+        "Built-in AV system",
+        "Green room",
+        "Pre-function foyer"
+      ]
+    },
+    {
+      "id": "executive-boardroom",
+      "name": "Executive Boardroom",
+      "description": "Intimate 600 sq ft boardroom with mahogany table, built-in screens, and city views",
+      "maxCapacity": 24,
+      "ratePerDay": 800,
+      "pricingModel": "per_day",
+      "setupStyles": [
+        "boardroom",
+        "U-shape"
+      ],
+      "features": [
+        "Built-in screens",
+        "Video conferencing",
+        "City views",
+        "Private restroom"
+      ]
+    },
+    {
+      "id": "rooftop-terrace",
+      "name": "Rooftop Terrace",
+      "description": "Stunning open-air terrace with panoramic skyline views, perfect for receptions and dinners",
+      "maxCapacity": 150,
+      "ratePerDay": 2500,
+      "pricingModel": "per_event",
+      "setupStyles": [
+        "reception",
+        "banquet",
+        "cocktail"
+      ],
+      "features": [
+        "Skyline views",
+        "Retractable canopy",
+        "Built-in bar",
+        "Ambient lighting"
+      ]
+    },
+    {
+      "id": "breakout-room-a",
+      "name": "Breakout Room A",
+      "description": "Versatile 400 sq ft meeting room with natural light",
+      "maxCapacity": 40,
+      "ratePerDay": 650,
+      "pricingModel": "per_day",
+      "setupStyles": [
+        "theater",
+        "classroom",
+        "U-shape",
+        "boardroom"
+      ],
+      "features": [
+        "Natural light",
+        "Whiteboard",
+        "TV screen"
+      ]
+    },
+    {
+      "id": "breakout-room-b",
+      "name": "Breakout Room B",
+      "description": "Versatile 400 sq ft meeting room with natural light",
+      "maxCapacity": 40,
+      "ratePerDay": 650,
+      "pricingModel": "per_day",
+      "setupStyles": [
+        "theater",
+        "classroom",
+        "U-shape",
+        "boardroom"
+      ],
+      "features": [
+        "Natural light",
+        "Whiteboard",
+        "TV screen"
+      ]
+    }
+  ],
+  "cateringOptions": [
+    {
+      "id": "continental-breakfast",
+      "name": "Continental Breakfast",
+      "description": "Pastries, fresh fruit, yogurt, coffee & tea service",
+      "pricePerPerson": 35,
+      "category": "breakfast"
+    },
+    {
+      "id": "full-breakfast-buffet",
+      "name": "Full Breakfast Buffet",
+      "description": "Hot and cold stations including eggs, bacon, pancakes, fresh fruit, pastries",
+      "pricePerPerson": 55,
+      "category": "breakfast"
+    },
+    {
+      "id": "working-lunch-buffet",
+      "name": "Working Lunch Buffet",
+      "description": "Soup, salad bar, hot entrees, dessert, beverages",
+      "pricePerPerson": 55,
+      "category": "lunch"
+    },
+    {
+      "id": "plated-lunch",
+      "name": "Plated Lunch",
+      "description": "Three-course seated lunch with choice of entree",
+      "pricePerPerson": 65,
+      "category": "lunch"
+    },
+    {
+      "id": "plated-dinner",
+      "name": "Plated Dinner",
+      "description": "Four-course plated dinner with premium entree selections",
+      "pricePerPerson": 95,
+      "category": "dinner"
+    },
+    {
+      "id": "cocktail-reception",
+      "name": "Cocktail Reception",
+      "description": "Passed hors d'oeuvres, premium cocktails, wine & beer (2 hours)",
+      "pricePerPerson": 65,
+      "category": "reception"
+    },
+    {
+      "id": "morning-break",
+      "name": "Morning Break",
+      "description": "Coffee, tea, pastries, fresh fruit",
+      "pricePerPerson": 18,
+      "category": "break"
+    },
+    {
+      "id": "afternoon-break",
+      "name": "Afternoon Break",
+      "description": "Coffee, tea, cookies, energy bites",
+      "pricePerPerson": 18,
+      "category": "break"
+    }
+  ],
+  "addOns": [
+    {
+      "id": "av-standard",
+      "name": "Standard AV Package",
+      "description": "Projector, screen, 2 wireless mics, laptop audio connection",
+      "pricingModel": "per_day",
+      "price": 400
+    },
+    {
+      "id": "av-premium",
+      "name": "Premium AV Package",
+      "description": "Dual projectors, LED screens, wireless presentation, 4 mics, recording, dedicated tech",
+      "pricingModel": "per_day",
+      "price": 950
+    },
+    {
+      "id": "valet-parking",
+      "name": "Valet Parking",
+      "description": "Complimentary valet parking for all attendees",
+      "pricingModel": "per_person",
+      "price": 45
+    },
+    {
+      "id": "photographer",
+      "name": "Event Photographer",
+      "description": "Professional photographer for event coverage (full day)",
+      "pricingModel": "per_day",
+      "price": 1200
+    },
+    {
+      "id": "wifi-upgrade",
+      "name": "High-Speed WiFi Upgrade",
+      "description": "Dedicated high-bandwidth WiFi for conference areas",
+      "pricingModel": "per_day",
+      "price": 350
+    }
+  ],
+  "packages": [
+    {
+      "id": "executive-meeting-package",
+      "name": "Executive Meeting Package",
+      "description": "Full-day meeting experience including boardroom, continental breakfast, working lunch, morning & afternoon breaks, and standard AV",
+      "pricePerPerson": 110,
+      "includes": [
+        "executive-boardroom",
+        "continental-breakfast",
+        "working-lunch-buffet",
+        "morning-break",
+        "afternoon-break",
+        "av-standard"
+      ],
+      "replaces": [
+        "continental-breakfast",
+        "working-lunch-buffet",
+        "morning-break",
+        "afternoon-break",
+        "av-standard"
+      ],
+      "minimumGuests": 10
+    }
+  ],
+  "pricingRules": {
+    "volumeDiscounts": [
+      {
+        "id": "room-volume-50",
+        "description": "10% discount on rooms when booking 50 or more room-nights",
+        "itemType": "rooms",
+        "minQuantity": 50,
+        "discountPercent": 10
+      },
+      {
+        "id": "room-volume-150",
+        "description": "15% discount on rooms when booking 150 or more room-nights",
+        "itemType": "rooms",
+        "minQuantity": 150,
+        "discountPercent": 15
+      }
+    ],
+    "seasonalMultipliers": [
+      {
+        "id": "peak-spring",
+        "name": "Peak Season (Spring)",
+        "months": [
+          3,
+          4,
+          5
+        ],
+        "multiplier": 1.15,
+        "appliesTo": [
+          "rooms",
+          "event_spaces"
+        ]
+      },
+      {
+        "id": "peak-fall",
+        "name": "Peak Season (Fall)",
+        "months": [
+          9,
+          10,
+          11
+        ],
+        "multiplier": 1.15,
+        "appliesTo": [
+          "rooms",
+          "event_spaces"
+        ]
+      },
+      {
+        "id": "off-peak-winter",
+        "name": "Winter Value Season",
+        "months": [
+          1,
+          2
+        ],
+        "multiplier": 0.85,
+        "appliesTo": [
+          "rooms"
+        ]
+      }
+    ],
+    "lengthOfStayDiscounts": [
+      {
+        "id": "los-5",
+        "minNights": 5,
+        "discountPercent": 5,
+        "description": "5% discount on rooms for stays of 5 or more nights"
+      },
+      {
+        "id": "los-7",
+        "minNights": 7,
+        "discountPercent": 8,
+        "description": "8% discount on rooms for stays of 7 or more nights"
+      }
+    ],
+    "complimentaryRooms": {
+      "enabled": true,
+      "paidRoomNightsPerComp": 40
+    },
+    "fees": {
+      "serviceChargePercent": 0.22,
+      "resortFeePerRoomPerNight": 0,
+      "serviceChargeAppliesTo": [
+        "catering",
+        "addons"
+      ]
+    },
+    "tax": {
+      "rate": 0.13,
+      "appliesTo": [
+        "rooms",
+        "event_spaces",
+        "catering",
+        "addons",
+        "service_charge"
+      ]
+    }
+  },
+  "negotiation": {
+    "enabled": true,
+    "maxAdditionalDiscountPercent": 5,
+    "rules": [
+      {
+        "id": "ballroom-waiver",
+        "description": "Complimentary Grand Ballroom rental when F&B spend exceeds $8,000",
+        "trigger": {
+          "minCateringSpend": 8000
+        },
+        "benefit": {
+          "type": "waive_item",
+          "itemId": "grand-ballroom",
+          "description": "Complimentary Grand Ballroom rental"
+        }
+      },
+      {
+        "id": "suite-upgrade",
+        "description": "Complimentary suite upgrade for event organizer when booking 100+ room-nights",
+        "trigger": {
+          "minRoomNights": 100
+        },
+        "benefit": {
+          "type": "comp_item",
+          "itemId": "executive-suite",
+          "description": "Complimentary Executive Suite upgrade for the event organizer (1 room, full stay)"
+        }
+      },
+      {
+        "id": "room-discount-large",
+        "description": "Additional 5% room discount for bookings with total spend over $50,000",
+        "trigger": {
+          "minTotalSpend": 50000
+        },
+        "benefit": {
+          "type": "percentage_discount",
+          "discountPercent": 5,
+          "description": "Additional 5% VIP discount on room charges"
+        }
+      }
+    ]
+  },
+  "policies": {
+    "minimumRooms": 10,
+    "attritionAllowancePercent": 20,
+    "cancellationPolicy": "Full refund if cancelled 60+ days prior. 50% refund 30-59 days. No refund within 30 days.",
+    "depositRequired": "25% non-refundable deposit at contract signing. Remaining balance due 14 days prior to event.",
+    "checkInTime": "3:00 PM",
+    "checkOutTime": "12:00 PM",
+    "groupContactEmail": "groups@grandmetropolitan.com"
+  }
+}

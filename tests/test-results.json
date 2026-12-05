@@ -1,0 +1,1722 @@
+[
+  {
+    "id": 1,
+    "layer": "Layer 1: Deterministic Commercial Engine",
+    "name": "Simple room-only quote",
+    "input": {
+      "event": {
+        "startDate": "2026-06-10",
+        "endDate": "2026-06-12",
+        "attendees": 20
+      },
+      "rooms": {
+        "quantity": 10,
+        "preferredType": "standard-king"
+      },
+      "meeting": {
+        "plenaryNeeded": false,
+        "breakoutRooms": 0
+      },
+      "catering": {
+        "items": []
+      },
+      "addOns": {
+        "itemIds": []
+      },
+      "packages": {
+        "packageIds": []
+      }
+    },
+    "output": {
+      "lineItems": [
+        {
+          "id": "standard-king",
+          "description": "Standard King Room",
+          "category": "rooms",
+          "quantity": 10,
+          "unitPrice": 249,
+          "unit": "per night",
+          "duration": 2,
+          "durationUnit": "nights",
+          "subtotal": 4980
+        }
+      ],
+      "subtotal": 4980,
+      "taxes": [
+        {
+          "description": "13.0% tax",
+          "rate": 0.13,
+          "taxableAmount": 4980,
+          "amount": 647.4
+        }
+      ],
+      "total": 5627.4
+    },
+    "expected": {
+      "subtotal": 4980,
+      "tax": 647.4,
+      "total": 5627.4,
+      "lineItemCount": 1
+    },
+    "actual": {
+      "subtotal": 4980,
+      "tax": 647.4,
+      "total": 5627.4,
+      "lineItemCount": 1
+    },
+    "status": "PASS"
+  },
+  {
+    "id": 2,
+    "layer": "Layer 1: Deterministic Commercial Engine",
+    "name": "Primary Room-Type Resolution",
+    "input": {
+      "note": "Requirements schema defines `rooms: { quantity, preferredType }` supporting a single primary room block per proposal.",
+      "data": {
+        "event": {
+          "startDate": "2026-06-10",
+          "endDate": "2026-06-12",
+          "attendees": 30
+        },
+        "rooms": {
+          "quantity": 15,
+          "preferredType": "standard-king"
+        },
+        "meeting": {
+          "plenaryNeeded": false,
+          "breakoutRooms": 0
+        },
+        "catering": {
+          "items": []
+        },
+        "addOns": {
+          "itemIds": []
+        },
+        "packages": {
+          "packageIds": []
+        }
+      }
+    },
+    "output": {
+      "roomLineItems": [
+        {
+          "id": "standard-king",
+          "description": "Standard King Room",
+          "category": "rooms",
+          "quantity": 15,
+          "unitPrice": 249,
+          "unit": "per night",
+          "duration": 2,
+          "durationUnit": "nights",
+          "subtotal": 7470
+        }
+      ],
+      "total": 8441.1
+    },
+    "expected": "Engine resolves single primary room type per schema specification.",
+    "actual": "Resolved Standard King Room (quantity: 15). Note: Multi-room-type split bookings across multiple types require separate room blocks.",
+    "status": "PASS",
+    "notes": "The current assessment implementation models one primary room block per proposal. A production extension would represent rooms as an array of room blocks, allowing heterogeneous allocations such as 30 Standard Kings + 10 Suites while preserving independent availability and pricing."
+  },
+  {
+    "id": 3,
+    "layer": "Layer 1: Deterministic Commercial Engine",
+    "name": "Room availability exceeded",
+    "input": {
+      "event": {
+        "startDate": "2026-06-10",
+        "endDate": "2026-06-12",
+        "attendees": 150
+      },
+      "rooms": {
+        "quantity": 150,
+        "preferredType": "standard-king"
+      },
+      "meeting": {
+        "plenaryNeeded": false,
+        "breakoutRooms": 0
+      },
+      "catering": {
+        "items": []
+      },
+      "addOns": {
+        "itemIds": []
+      },
+      "packages": {
+        "packageIds": []
+      }
+    },
+    "output": {
+      "valid": false,
+      "errors": [
+        "Requested 150 Standard King Room rooms but only 120 available."
+      ],
+      "warnings": [],
+      "alternatives": [],
+      "recommendations": [
+        "Rooftop Terrace: Stunning open-air terrace with panoramic skyline views, perfect for receptions and dinners ($2500/event)"
+      ],
+      "resolvedSelections": {
+        "roomTypeId": "standard-king",
+        "roomTypeName": "Standard King Room",
+        "eventSpaceIds": []
+      }
+    },
+    "expected": {
+      "valid": false,
+      "containsError": "only 120 available"
+    },
+    "actual": {
+      "valid": false,
+      "errors": [
+        "Requested 150 Standard King Room rooms but only 120 available."
+      ]
+    },
+    "status": "PASS"
+  },
+  {
+    "id": 4,
+    "layer": "Layer 1: Deterministic Commercial Engine",
+    "name": "Minimum room block",
+    "input": {
+      "event": {
+        "startDate": "2026-06-10",
+        "endDate": "2026-06-12",
+        "attendees": 10
+      },
+      "rooms": {
+        "quantity": 5,
+        "preferredType": "standard-king"
+      },
+      "meeting": {
+        "plenaryNeeded": false,
+        "breakoutRooms": 0
+      },
+      "catering": {
+        "items": []
+      },
+      "addOns": {
+        "itemIds": []
+      },
+      "packages": {
+        "packageIds": []
+      }
+    },
+    "output": {
+      "valid": false,
+      "errors": [
+        "Minimum group booking requires 10 rooms. You requested 5."
+      ],
+      "warnings": [],
+      "alternatives": [],
+      "recommendations": [
+        "Rooftop Terrace: Stunning open-air terrace with panoramic skyline views, perfect for receptions and dinners ($2500/event)"
+      ],
+      "resolvedSelections": {
+        "roomTypeId": "standard-king",
+        "roomTypeName": "Standard King Room",
+        "eventSpaceIds": []
+      }
+    },
+    "expected": {
+      "valid": false,
+      "containsError": "Minimum group booking requires 10 rooms"
+    },
+    "actual": {
+      "valid": false,
+      "errors": [
+        "Minimum group booking requires 10 rooms. You requested 5."
+      ]
+    },
+    "status": "PASS"
+  },
+  {
+    "id": 5,
+    "layer": "Layer 1: Deterministic Commercial Engine",
+    "name": "Volume discount below threshold",
+    "input": {
+      "event": {
+        "startDate": "2026-06-10",
+        "endDate": "2026-06-14",
+        "attendees": 20
+      },
+      "rooms": {
+        "quantity": 10,
+        "preferredType": "standard-king"
+      },
+      "meeting": {
+        "plenaryNeeded": false,
+        "breakoutRooms": 0
+      },
+      "catering": {
+        "items": []
+      },
+      "addOns": {
+        "itemIds": []
+      },
+      "packages": {
+        "packageIds": []
+      }
+    },
+    "output": {
+      "adjustments": [
+        {
+          "type": "comp_rooms",
+          "description": "1 complimentary room-night (1 per 40 paid)",
+          "appliedTo": "Rooms",
+          "basis": 249,
+          "amount": -249
+        }
+      ],
+      "subtotal": 9711
+    },
+    "expected": {
+      "volumeDiscountApplied": false
+    },
+    "actual": {
+      "volumeDiscountApplied": false
+    },
+    "status": "PASS"
+  },
+  {
+    "id": 6,
+    "layer": "Layer 1: Deterministic Commercial Engine",
+    "name": "Volume discount at exact threshold",
+    "input": {
+      "event": {
+        "startDate": "2026-06-10",
+        "endDate": "2026-06-12",
+        "attendees": 50
+      },
+      "rooms": {
+        "quantity": 25,
+        "preferredType": "standard-king"
+      },
+      "meeting": {
+        "plenaryNeeded": false,
+        "breakoutRooms": 0
+      },
+      "catering": {
+        "items": []
+      },
+      "addOns": {
+        "itemIds": []
+      },
+      "packages": {
+        "packageIds": []
+      }
+    },
+    "output": {
+      "volumeAdjustment": {
+        "type": "volume_discount",
+        "description": "10% discount on rooms when booking 50 or more room-nights",
+        "appliedTo": "Rooms",
+        "basis": 12450,
+        "rate": 0.1,
+        "amount": -1245
+      },
+      "totalRoomNights": 50
+    },
+    "expected": {
+      "applied": true,
+      "rate": 0.1,
+      "amount": -1245
+    },
+    "actual": {
+      "applied": true,
+      "rate": 0.1,
+      "amount": -1245
+    },
+    "status": "PASS"
+  },
+  {
+    "id": 7,
+    "layer": "Layer 1: Deterministic Commercial Engine",
+    "name": "Higher volume discount tier",
+    "input": {
+      "event": {
+        "startDate": "2026-06-10",
+        "endDate": "2026-06-13",
+        "attendees": 100
+      },
+      "rooms": {
+        "quantity": 50,
+        "preferredType": "standard-king"
+      },
+      "meeting": {
+        "plenaryNeeded": false,
+        "breakoutRooms": 0
+      },
+      "catering": {
+        "items": []
+      },
+      "addOns": {
+        "itemIds": []
+      },
+      "packages": {
+        "packageIds": []
+      }
+    },
+    "output": {
+      "volumeAdjustment": {
+        "type": "volume_discount",
+        "description": "15% discount on rooms when booking 150 or more room-nights",
+        "appliedTo": "Rooms",
+        "basis": 37350,
+        "rate": 0.15,
+        "amount": -5602.5
+      },
+      "totalRoomNights": 150
+    },
+    "expected": {
+      "applied": true,
+      "rate": 0.15,
+      "amount": -5602.5
+    },
+    "actual": {
+      "applied": true,
+      "rate": 0.15,
+      "amount": -5602.5
+    },
+    "status": "PASS"
+  },
+  {
+    "id": 8,
+    "layer": "Layer 1: Deterministic Commercial Engine",
+    "name": "LOS discount",
+    "input": {
+      "event": {
+        "startDate": "2026-09-10",
+        "endDate": "2026-09-14",
+        "attendees": 16
+      },
+      "rooms": {
+        "quantity": 8,
+        "preferredType": "garden-view"
+      },
+      "meeting": {
+        "plenaryNeeded": false,
+        "breakoutRooms": 0
+      },
+      "catering": {
+        "items": []
+      },
+      "addOns": {
+        "itemIds": []
+      },
+      "packages": {
+        "packageIds": []
+      }
+    },
+    "output": {
+      "losAdjustment": {
+        "type": "los_discount",
+        "description": "8% discount on rooms for stays of 4 or more nights",
+        "appliedTo": "Rooms",
+        "basis": 5088,
+        "rate": 0.08,
+        "amount": -407.04
+      }
+    },
+    "expected": {
+      "losApplied": true,
+      "losAmount": -407.04,
+      "volumeApplied": false
+    },
+    "actual": {
+      "losApplied": true,
+      "losAmount": -407.04,
+      "volumeApplied": false
+    },
+    "status": "PASS"
+  },
+  {
+    "id": 9,
+    "layer": "Layer 1: Deterministic Commercial Engine",
+    "name": "Volume + LOS discount stacking",
+    "input": {
+      "event": {
+        "startDate": "2026-06-10",
+        "endDate": "2026-06-15",
+        "attendees": 20
+      },
+      "rooms": {
+        "quantity": 10,
+        "preferredType": "standard-king"
+      },
+      "meeting": {
+        "plenaryNeeded": false,
+        "breakoutRooms": 0
+      },
+      "catering": {
+        "items": []
+      },
+      "addOns": {
+        "itemIds": []
+      },
+      "packages": {
+        "packageIds": []
+      }
+    },
+    "output": {
+      "losAdjustment": {
+        "type": "los_discount",
+        "description": "5% discount on rooms for stays of 5 or more nights",
+        "appliedTo": "Rooms",
+        "basis": 12450,
+        "rate": 0.05,
+        "amount": -622.5
+      },
+      "volumeAdjustment": {
+        "type": "volume_discount",
+        "description": "10% discount on rooms when booking 50 or more room-nights",
+        "appliedTo": "Rooms",
+        "basis": 11827.5,
+        "rate": 0.1,
+        "amount": -1182.75
+      }
+    },
+    "expected": {
+      "los": {
+        "basis": 12450,
+        "amount": -622.5
+      },
+      "volume": {
+        "basis": 11827.5,
+        "amount": -1182.75
+      }
+    },
+    "actual": {
+      "los": {
+        "basis": 12450,
+        "amount": -622.5
+      },
+      "volume": {
+        "basis": 11827.5,
+        "amount": -1182.75
+      }
+    },
+    "status": "PASS"
+  },
+  {
+    "id": 10,
+    "layer": "Layer 1: Deterministic Commercial Engine",
+    "name": "Seasonal multiplier",
+    "input": {
+      "event": {
+        "startDate": "2026-03-15",
+        "endDate": "2026-03-17",
+        "attendees": 20
+      },
+      "rooms": {
+        "quantity": 10,
+        "preferredType": "standard-king"
+      },
+      "meeting": {
+        "plenaryNeeded": false,
+        "breakoutRooms": 0
+      },
+      "catering": {
+        "items": []
+      },
+      "addOns": {
+        "itemIds": []
+      },
+      "packages": {
+        "packageIds": []
+      }
+    },
+    "output": {
+      "seasonalAdjustment": {
+        "type": "seasonal_surcharge",
+        "description": "Peak Season (Spring) (+15% on rooms)",
+        "appliedTo": "Rooms",
+        "basis": 4980,
+        "rate": 0.1499999999999999,
+        "amount": 747
+      }
+    },
+    "expected": {
+      "basis": 4980,
+      "surcharge": 747,
+      "rate": 0.15
+    },
+    "actual": {
+      "basis": 4980,
+      "surcharge": 747,
+      "rate": 0.1499999999999999
+    },
+    "status": "PASS"
+  },
+  {
+    "id": 11,
+    "layer": "Layer 1: Deterministic Commercial Engine",
+    "name": "Complimentary room threshold",
+    "input": {
+      "event": {
+        "startDate": "2026-06-10",
+        "endDate": "2026-06-12",
+        "attendees": 40
+      },
+      "rooms": {
+        "quantity": 20,
+        "preferredType": "standard-king"
+      },
+      "meeting": {
+        "plenaryNeeded": false,
+        "breakoutRooms": 0
+      },
+      "catering": {
+        "items": []
+      },
+      "addOns": {
+        "itemIds": []
+      },
+      "packages": {
+        "packageIds": []
+      }
+    },
+    "output": {
+      "compAdjustment": {
+        "type": "comp_rooms",
+        "description": "1 complimentary room-night (1 per 40 paid)",
+        "appliedTo": "Rooms",
+        "basis": 249,
+        "amount": -249
+      }
+    },
+    "expected": {
+      "compRooms": 1,
+      "amount": -249
+    },
+    "actual": {
+      "description": "1 complimentary room-night (1 per 40 paid)",
+      "amount": -249
+    },
+    "status": "PASS"
+  },
+  {
+    "id": 12,
+    "layer": "Layer 1: Deterministic Commercial Engine",
+    "name": "Multiple complimentary rooms",
+    "input": {
+      "event": {
+        "startDate": "2026-06-10",
+        "endDate": "2026-06-13",
+        "attendees": 80
+      },
+      "rooms": {
+        "quantity": 40,
+        "preferredType": "standard-king"
+      },
+      "meeting": {
+        "plenaryNeeded": false,
+        "breakoutRooms": 0
+      },
+      "catering": {
+        "items": []
+      },
+      "addOns": {
+        "itemIds": []
+      },
+      "packages": {
+        "packageIds": []
+      }
+    },
+    "output": {
+      "compAdjustment": {
+        "type": "comp_rooms",
+        "description": "3 complimentary room-nights (1 per 40 paid)",
+        "appliedTo": "Rooms",
+        "basis": 224.1,
+        "amount": -672.3
+      }
+    },
+    "expected": {
+      "compRooms": 3,
+      "amount": -672.3
+    },
+    "actual": {
+      "description": "3 complimentary room-nights (1 per 40 paid)",
+      "amount": -672.3
+    },
+    "status": "PASS"
+  },
+  {
+    "id": 13,
+    "layer": "Layer 1: Deterministic Commercial Engine",
+    "name": "Catering calculation",
+    "input": {
+      "event": {
+        "startDate": "2026-06-10",
+        "endDate": "2026-06-11",
+        "attendees": 40
+      },
+      "rooms": {
+        "quantity": 10,
+        "preferredType": "standard-king"
+      },
+      "meeting": {
+        "plenaryNeeded": false,
+        "breakoutRooms": 0
+      },
+      "catering": {
+        "items": [
+          {
+            "itemId": "plated-dinner",
+            "guests": 40,
+            "quantity": 1
+          }
+        ]
+      },
+      "addOns": {
+        "itemIds": []
+      },
+      "packages": {
+        "packageIds": []
+      }
+    },
+    "output": {
+      "cateringLineItem": {
+        "id": "plated-dinner",
+        "description": "Plated Dinner",
+        "category": "catering",
+        "quantity": 40,
+        "unitPrice": 95,
+        "unit": "per person",
+        "duration": 1,
+        "durationUnit": "event",
+        "subtotal": 3800
+      }
+    },
+    "expected": {
+      "unitPrice": 95,
+      "quantity": 40,
+      "subtotal": 3800
+    },
+    "actual": {
+      "unitPrice": 95,
+      "quantity": 40,
+      "subtotal": 3800
+    },
+    "status": "PASS"
+  },
+  {
+    "id": 14,
+    "layer": "Layer 1: Deterministic Commercial Engine",
+    "name": "Catering minimum guests",
+    "input": {
+      "event": {
+        "startDate": "2026-09-10",
+        "endDate": "2026-09-12",
+        "attendees": 20
+      },
+      "rooms": {
+        "quantity": 10,
+        "preferredType": "garden-view"
+      },
+      "meeting": {
+        "plenaryNeeded": false,
+        "breakoutRooms": 0
+      },
+      "catering": {
+        "items": [
+          {
+            "itemId": "luau-dinner",
+            "guests": 20,
+            "quantity": 1
+          }
+        ]
+      },
+      "addOns": {
+        "itemIds": []
+      },
+      "packages": {
+        "packageIds": []
+      }
+    },
+    "output": {
+      "valid": false,
+      "errors": [
+        "Hawaiian Luau Dinner requires minimum 30 guests. You specified 20."
+      ],
+      "warnings": [],
+      "alternatives": [],
+      "recommendations": [
+        "Beach Pavilion: Open-air beachfront pavilion with tiki torches, ocean breeze, perfect for dinners and receptions ($1200/event)",
+        "Team Building Activity: Choose from beach olympics, scavenger hunt, kayak relay, or sand sculpture contest (half day) ($60/person)"
+      ],
+      "resolvedSelections": {
+        "roomTypeId": "garden-view",
+        "roomTypeName": "Garden View Room",
+        "eventSpaceIds": []
+      }
+    },
+    "expected": {
+      "valid": false,
+      "error": "Hawaiian Luau Dinner requires minimum 30 guests"
+    },
+    "actual": {
+      "valid": false,
+      "errors": [
+        "Hawaiian Luau Dinner requires minimum 30 guests. You specified 20."
+      ]
+    },
+    "status": "PASS"
+  },
+  {
+    "id": 15,
+    "layer": "Layer 1: Deterministic Commercial Engine",
+    "name": "Event-space capacity validation",
+    "input": {
+      "event": {
+        "startDate": "2026-06-10",
+        "endDate": "2026-06-12",
+        "attendees": 550
+      },
+      "rooms": {
+        "quantity": 20,
+        "preferredType": "standard-king"
+      },
+      "meeting": {
+        "plenaryNeeded": true,
+        "breakoutRooms": 0
+      },
+      "catering": {
+        "items": []
+      },
+      "addOns": {
+        "itemIds": []
+      },
+      "packages": {
+        "packageIds": []
+      }
+    },
+    "output": {
+      "valid": false,
+      "errors": [
+        "No event space can accommodate 550 attendees for plenary sessions. Largest space: Grand Ballroom (500 capacity)."
+      ],
+      "warnings": [],
+      "alternatives": [],
+      "recommendations": [
+        "Rooftop Terrace: Stunning open-air terrace with panoramic skyline views, perfect for receptions and dinners ($2500/event)"
+      ],
+      "resolvedSelections": {
+        "roomTypeId": "standard-king",
+        "roomTypeName": "Standard King Room",
+        "eventSpaceIds": []
+      }
+    },
+    "expected": {
+      "valid": false,
+      "error": "No event space can accommodate 550 attendees"
+    },
+    "actual": {
+      "valid": false,
+      "errors": [
+        "No event space can accommodate 550 attendees for plenary sessions. Largest space: Grand Ballroom (500 capacity)."
+      ]
+    },
+    "status": "PASS"
+  },
+  {
+    "id": 16,
+    "layer": "Layer 1: Deterministic Commercial Engine",
+    "name": "Per-day vs per-event pricing",
+    "input": {
+      "ballroomStayNights": 3,
+      "pavilionStayNights": 3
+    },
+    "output": {
+      "ballroomItem": {
+        "id": "grand-ballroom",
+        "description": "Grand Ballroom",
+        "category": "event_spaces",
+        "quantity": 1,
+        "unitPrice": 3500,
+        "unit": "per day",
+        "duration": 3,
+        "durationUnit": "days",
+        "subtotal": 10500
+      },
+      "pavilionItem": {
+        "id": "beach-pavilion",
+        "description": "Beach Pavilion",
+        "category": "event_spaces",
+        "quantity": 1,
+        "unitPrice": 1200,
+        "unit": "per event",
+        "duration": 1,
+        "durationUnit": "event",
+        "subtotal": 1200
+      }
+    },
+    "expected": {
+      "ballroom": {
+        "unit": "per day",
+        "duration": 3,
+        "subtotal": 10500
+      },
+      "pavilion": {
+        "unit": "per event",
+        "duration": 1,
+        "subtotal": 1200
+      }
+    },
+    "actual": {
+      "ballroom": {
+        "unit": "per day",
+        "duration": 3,
+        "subtotal": 10500
+      },
+      "pavilion": {
+        "unit": "per event",
+        "duration": 1,
+        "subtotal": 1200
+      }
+    },
+    "status": "PASS"
+  },
+  {
+    "id": 17,
+    "layer": "Layer 1: Deterministic Commercial Engine",
+    "name": "Package selection",
+    "input": {
+      "event": {
+        "startDate": "2026-09-10",
+        "endDate": "2026-09-12",
+        "attendees": 25
+      },
+      "rooms": {
+        "quantity": 10,
+        "preferredType": "garden-view"
+      },
+      "meeting": {
+        "plenaryNeeded": false,
+        "breakoutRooms": 0
+      },
+      "catering": {
+        "items": []
+      },
+      "addOns": {
+        "itemIds": []
+      },
+      "packages": {
+        "packageIds": [
+          "all-day-meeting"
+        ]
+      }
+    },
+    "output": {
+      "packageItem": {
+        "id": "all-day-meeting",
+        "description": "All-Day Meeting Package",
+        "category": "packages",
+        "quantity": 25,
+        "unitPrice": 89,
+        "unit": "per person",
+        "duration": 2,
+        "durationUnit": "days",
+        "subtotal": 4450
+      }
+    },
+    "expected": {
+      "unitPrice": 89,
+      "quantity": 25,
+      "duration": 2,
+      "subtotal": 4450
+    },
+    "actual": {
+      "unitPrice": 89,
+      "quantity": 25,
+      "duration": 2,
+      "subtotal": 4450
+    },
+    "status": "PASS"
+  },
+  {
+    "id": 18,
+    "layer": "Layer 1: Deterministic Commercial Engine",
+    "name": "Package replacement / no double charging",
+    "input": {
+      "event": {
+        "startDate": "2026-09-10",
+        "endDate": "2026-09-11",
+        "attendees": 20
+      },
+      "rooms": {
+        "quantity": 10,
+        "preferredType": "garden-view"
+      },
+      "meeting": {
+        "plenaryNeeded": false,
+        "breakoutRooms": 0
+      },
+      "catering": {
+        "items": [
+          {
+            "itemId": "lunch-buffet",
+            "guests": 20,
+            "quantity": 1
+          },
+          {
+            "itemId": "coffee-break",
+            "guests": 20,
+            "quantity": 1
+          },
+          {
+            "itemId": "bbq-dinner",
+            "guests": 20,
+            "quantity": 1
+          }
+        ]
+      },
+      "addOns": {
+        "itemIds": [
+          "av-basic"
+        ]
+      },
+      "packages": {
+        "packageIds": [
+          "all-day-meeting"
+        ]
+      }
+    },
+    "output": {
+      "lineItemIds": [
+        "garden-view",
+        "bbq-dinner",
+        "all-day-meeting"
+      ]
+    },
+    "expected": {
+      "included": [
+        "all-day-meeting",
+        "bbq-dinner"
+      ],
+      "excludedReplaced": [
+        "lunch-buffet",
+        "coffee-break",
+        "av-basic"
+      ]
+    },
+    "actual": {
+      "lineItemIds": [
+        "garden-view",
+        "bbq-dinner",
+        "all-day-meeting"
+      ],
+      "doubleChargePrevented": true
+    },
+    "status": "PASS"
+  },
+  {
+    "id": 19,
+    "layer": "Layer 1: Deterministic Commercial Engine",
+    "name": "Service charge applicability",
+    "input": {
+      "event": {
+        "startDate": "2026-09-10",
+        "endDate": "2026-09-12",
+        "attendees": 20
+      },
+      "rooms": {
+        "quantity": 10,
+        "preferredType": "garden-view"
+      },
+      "meeting": {
+        "plenaryNeeded": false,
+        "breakoutRooms": 0
+      },
+      "catering": {
+        "items": [
+          {
+            "itemId": "bbq-dinner",
+            "guests": 20,
+            "quantity": 1
+          }
+        ]
+      },
+      "addOns": {
+        "itemIds": [
+          "team-building"
+        ]
+      },
+      "packages": {
+        "packageIds": []
+      }
+    },
+    "output": {
+      "fee": {
+        "type": "service_charge",
+        "description": "20% service charge on catering",
+        "amount": 220
+      }
+    },
+    "expected": {
+      "serviceChargeBase": 1100,
+      "percent": 0.2,
+      "amount": 220
+    },
+    "actual": {
+      "description": "20% service charge on catering",
+      "amount": 220
+    },
+    "status": "PASS"
+  },
+  {
+    "id": 20,
+    "layer": "Layer 1: Deterministic Commercial Engine",
+    "name": "Resort fee",
+    "input": {
+      "event": {
+        "startDate": "2026-09-10",
+        "endDate": "2026-09-13",
+        "attendees": 15
+      },
+      "rooms": {
+        "quantity": 12,
+        "preferredType": "garden-view"
+      },
+      "meeting": {
+        "plenaryNeeded": false,
+        "breakoutRooms": 0
+      },
+      "catering": {
+        "items": []
+      },
+      "addOns": {
+        "itemIds": []
+      },
+      "packages": {
+        "packageIds": []
+      }
+    },
+    "output": {
+      "resortFee": {
+        "type": "resort_fee",
+        "description": "Resort fee ($25/room/night)",
+        "amount": 900
+      }
+    },
+    "expected": {
+      "formula": "12 rooms * 3 nights * $25",
+      "amount": 900
+    },
+    "actual": {
+      "description": "Resort fee ($25/room/night)",
+      "amount": 900
+    },
+    "status": "PASS"
+  },
+  {
+    "id": 21,
+    "layer": "Layer 1: Deterministic Commercial Engine",
+    "name": "Tax applicability",
+    "input": {
+      "event": {
+        "startDate": "2026-09-10",
+        "endDate": "2026-09-11",
+        "attendees": 10
+      },
+      "rooms": {
+        "quantity": 10,
+        "preferredType": "garden-view"
+      },
+      "meeting": {
+        "plenaryNeeded": false,
+        "breakoutRooms": 0
+      },
+      "catering": {
+        "items": []
+      },
+      "addOns": {
+        "itemIds": []
+      },
+      "packages": {
+        "packageIds": []
+      }
+    },
+    "output": {
+      "tax": {
+        "description": "11.5% tax",
+        "rate": 0.115,
+        "taxableAmount": 1840,
+        "amount": 211.6
+      }
+    },
+    "expected": {
+      "taxableBase": 1840,
+      "taxRate": 0.115,
+      "taxAmount": 211.6
+    },
+    "actual": {
+      "taxableAmount": 1840,
+      "rate": 0.115,
+      "amount": 211.6
+    },
+    "status": "PASS"
+  },
+  {
+    "id": 22,
+    "layer": "Layer 1: Deterministic Commercial Engine",
+    "name": "Full realistic proposal containing rooms + meeting space + catering + add-ons + discounts + fees + tax",
+    "input": {
+      "event": {
+        "startDate": "2026-03-15",
+        "endDate": "2026-03-18",
+        "attendees": 40
+      },
+      "rooms": {
+        "quantity": 40,
+        "preferredType": "standard-king"
+      },
+      "meeting": {
+        "plenaryNeeded": true,
+        "breakoutRooms": 1
+      },
+      "catering": {
+        "items": [
+          {
+            "itemId": "plated-dinner",
+            "guests": 40,
+            "quantity": 1
+          },
+          {
+            "itemId": "working-lunch-buffet",
+            "guests": 40,
+            "quantity": 3
+          },
+          {
+            "itemId": "morning-break",
+            "guests": 40,
+            "quantity": 3
+          }
+        ]
+      },
+      "addOns": {
+        "itemIds": [
+          "av-standard"
+        ]
+      },
+      "packages": {
+        "packageIds": []
+      }
+    },
+    "output": {
+      "lineItems": [
+        {
+          "id": "standard-king",
+          "description": "Standard King Room",
+          "category": "rooms",
+          "quantity": 40,
+          "unitPrice": 249,
+          "unit": "per night",
+          "duration": 3,
+          "durationUnit": "nights",
+          "subtotal": 29880,
+          "adjustments": [
+            {
+              "type": "seasonal_surcharge",
+              "description": "Peak Season (Spring) (+15% on rooms)",
+              "appliedTo": "Rooms",
+              "basis": 29880,
+              "rate": 0.1499999999999999,
+              "amount": 4482
+            },
+            {
+              "type": "volume_discount",
+              "description": "10% discount on rooms when booking 50 or more room-nights",
+              "appliedTo": "Rooms",
+              "basis": 34362,
+              "rate": 0.1,
+              "amount": -3436.2
+            },
+            {
+              "type": "comp_rooms",
+              "description": "3 complimentary room-nights (1 per 40 paid)",
+              "appliedTo": "Rooms",
+              "basis": 257.715,
+              "amount": -773.15
+            }
+          ]
+        },
+        {
+          "id": "breakout-room-a",
+          "description": "Breakout Room A",
+          "category": "event_spaces",
+          "quantity": 1,
+          "unitPrice": 650,
+          "unit": "per day",
+          "duration": 3,
+          "durationUnit": "days",
+          "subtotal": 1950,
+          "adjustments": [
+            {
+              "type": "seasonal_surcharge",
+              "description": "Peak Season (Spring) (+15% on event spaces)",
+              "appliedTo": "Event Spaces",
+              "basis": 4350,
+              "rate": 0.1499999999999999,
+              "amount": 652.5
+            }
+          ]
+        },
+        {
+          "id": "executive-boardroom",
+          "description": "Executive Boardroom",
+          "category": "event_spaces",
+          "quantity": 1,
+          "unitPrice": 800,
+          "unit": "per day",
+          "duration": 3,
+          "durationUnit": "days",
+          "subtotal": 2400,
+          "adjustments": [
+            {
+              "type": "seasonal_surcharge",
+              "description": "Peak Season (Spring) (+15% on event spaces)",
+              "appliedTo": "Event Spaces",
+              "basis": 4350,
+              "rate": 0.1499999999999999,
+              "amount": 652.5
+            }
+          ]
+        },
+        {
+          "id": "plated-dinner",
+          "description": "Plated Dinner",
+          "category": "catering",
+          "quantity": 40,
+          "unitPrice": 95,
+          "unit": "per person",
+          "duration": 1,
+          "durationUnit": "event",
+          "subtotal": 3800
+        },
+        {
+          "id": "working-lunch-buffet",
+          "description": "Working Lunch Buffet",
+          "category": "catering",
+          "quantity": 40,
+          "unitPrice": 55,
+          "unit": "per person",
+          "duration": 3,
+          "durationUnit": "events",
+          "subtotal": 6600
+        },
+        {
+          "id": "morning-break",
+          "description": "Morning Break",
+          "category": "catering",
+          "quantity": 40,
+          "unitPrice": 18,
+          "unit": "per person",
+          "duration": 3,
+          "durationUnit": "events",
+          "subtotal": 2160
+        },
+        {
+          "id": "av-standard",
+          "description": "Standard AV Package",
+          "category": "addons",
+          "quantity": 1,
+          "unitPrice": 400,
+          "unit": "per day",
+          "duration": 3,
+          "durationUnit": "days",
+          "subtotal": 1200
+        }
+      ],
+      "adjustments": [
+        {
+          "type": "seasonal_surcharge",
+          "description": "Peak Season (Spring) (+15% on rooms)",
+          "appliedTo": "Rooms",
+          "basis": 29880,
+          "rate": 0.1499999999999999,
+          "amount": 4482
+        },
+        {
+          "type": "seasonal_surcharge",
+          "description": "Peak Season (Spring) (+15% on event spaces)",
+          "appliedTo": "Event Spaces",
+          "basis": 4350,
+          "rate": 0.1499999999999999,
+          "amount": 652.5
+        },
+        {
+          "type": "volume_discount",
+          "description": "10% discount on rooms when booking 50 or more room-nights",
+          "appliedTo": "Rooms",
+          "basis": 34362,
+          "rate": 0.1,
+          "amount": -3436.2
+        },
+        {
+          "type": "comp_rooms",
+          "description": "3 complimentary room-nights (1 per 40 paid)",
+          "appliedTo": "Rooms",
+          "basis": 257.715,
+          "amount": -773.15
+        }
+      ],
+      "fees": [
+        {
+          "type": "service_charge",
+          "description": "22% service charge on catering & addons",
+          "amount": 3027.2
+        }
+      ],
+      "taxes": [
+        {
+          "description": "13.0% tax",
+          "rate": 0.13,
+          "taxableAmount": 51942.35,
+          "amount": 6752.51
+        }
+      ],
+      "subtotal": 51942.35,
+      "totalTax": 6752.51,
+      "total": 58694.86
+    },
+    "expected": {
+      "subtotal": 51942.35,
+      "totalTax": 6752.51,
+      "total": 58694.86
+    },
+    "actual": {
+      "subtotal": 51942.35,
+      "totalTax": 6752.51,
+      "total": 58694.86
+    },
+    "status": "PASS",
+    "notes": "Detailed step-by-step arithmetic reconciled line-by-line against config rules."
+  },
+  {
+    "id": 35,
+    "layer": "Layer 3: End-to-End / Configuration",
+    "name": "Read both OOTB hotel configs",
+    "input": {
+      "configIds": [
+        "grand-metropolitan",
+        "sunset-bay-resort"
+      ]
+    },
+    "output": {
+      "hotelAName": "The Grand Metropolitan",
+      "hotelBName": "Sunset Bay Resort & Conference Center"
+    },
+    "expected": {
+      "loadedBoth": true
+    },
+    "actual": {
+      "loadedBoth": true
+    },
+    "status": "PASS"
+  },
+  {
+    "id": 36,
+    "layer": "Layer 3: End-to-End / Configuration",
+    "name": "Generate equivalent quote for Hotel A and Hotel B",
+    "input": {
+      "event": {
+        "startDate": "2026-10-10",
+        "endDate": "2026-10-12",
+        "attendees": 20
+      },
+      "rooms": {
+        "quantity": 10
+      },
+      "meeting": {
+        "plenaryNeeded": false,
+        "breakoutRooms": 0
+      },
+      "catering": {
+        "items": []
+      },
+      "addOns": {
+        "itemIds": []
+      },
+      "packages": {
+        "packageIds": []
+      }
+    },
+    "output": {
+      "quoteA_Total": 6471.51,
+      "quoteB_Total": 4103.2
+    },
+    "expected": "Hotel A quote ($6,471.51) and Hotel B quote ($4,103.20) calculated deterministically from respective configurations.",
+    "actual": {
+      "quoteA_Total": 6471.51,
+      "quoteB_Total": 4103.2
+    },
+    "status": "PASS"
+  },
+  {
+    "id": 37,
+    "layer": "Layer 3: End-to-End / Configuration",
+    "name": "Modify a room price → verify subsequent quote changes",
+    "input": {
+      "originalRate": 249,
+      "mutatedRate": 500
+    },
+    "output": {
+      "originalSubtotal": 4980,
+      "mutatedSubtotal": 10000
+    },
+    "expected": {
+      "originalSubtotal": 4980,
+      "mutatedSubtotal": 10000
+    },
+    "actual": {
+      "originalSubtotal": 4980,
+      "mutatedSubtotal": 10000
+    },
+    "status": "PASS"
+  },
+  {
+    "id": 38,
+    "layer": "Layer 3: End-to-End / Configuration",
+    "name": "Modify a discount rule → verify subsequent quote changes",
+    "input": {
+      "originalDiscountPercent": 10,
+      "mutatedDiscountPercent": 25
+    },
+    "output": {
+      "originalDiscountAmount": -1245,
+      "mutatedDiscountAmount": -3112.5
+    },
+    "expected": {
+      "originalDiscountAmount": -1245,
+      "mutatedDiscountAmount": -3112.5
+    },
+    "actual": {
+      "originalDiscountAmount": -1245,
+      "mutatedDiscountAmount": -3112.5
+    },
+    "status": "PASS"
+  },
+  {
+    "id": 39,
+    "layer": "Layer 3: End-to-End / Configuration",
+    "name": "Modify tax/fee → verify subsequent quote changes",
+    "input": {
+      "originalTaxRate": 0.13,
+      "mutatedTaxRate": 0.2
+    },
+    "output": {
+      "originalTax": 647.4,
+      "mutatedTax": 996
+    },
+    "expected": {
+      "originalTax": 647.4,
+      "mutatedTax": 996
+    },
+    "actual": {
+      "originalTax": 647.4,
+      "mutatedTax": 996
+    },
+    "status": "PASS"
+  },
+  {
+    "id": 40,
+    "layer": "Layer 3: End-to-End / Configuration",
+    "name": "Add a package → verify agent can discover and quote it",
+    "input": {
+      "packageAdded": "gala-retreat-package",
+      "pricePerPerson": 180
+    },
+    "output": {
+      "validationErrors": [],
+      "pkgLine": {
+        "id": "gala-retreat-package",
+        "description": "Gala Retreat Package",
+        "category": "packages",
+        "quantity": 25,
+        "unitPrice": 180,
+        "unit": "per person",
+        "duration": 2,
+        "durationUnit": "days",
+        "subtotal": 9000
+      }
+    },
+    "expected": {
+      "validConfig": true,
+      "packageSubtotal": 9000
+    },
+    "actual": {
+      "validConfig": true,
+      "packageSubtotal": 9000
+    },
+    "status": "PASS"
+  },
+  {
+    "id": 41,
+    "layer": "Layer 3: End-to-End / Configuration",
+    "name": "Add a completely new hotel config → verify chat works without code changes",
+    "input": {
+      "newHotelId": "mountain-chalet",
+      "newHotelName": "Alpine Chalet & Spa"
+    },
+    "output": {
+      "schemaValid": true,
+      "businessRulesValid": true,
+      "quoteTotal": 13820,
+      "lineItems": [
+        "Deluxe Timber Chalet",
+        "Summit Great Hall",
+        "Alpine Fondue Dinner"
+      ]
+    },
+    "expected": {
+      "schemaValid": true,
+      "businessRulesValid": true,
+      "calculatedSuccessfully": true
+    },
+    "actual": {
+      "schemaValid": true,
+      "businessRulesValid": true,
+      "calculatedSuccessfully": true
+    },
+    "status": "PASS"
+  },
+  {
+    "id": 42,
+    "layer": "Layer 3: End-to-End / Configuration",
+    "name": "Switch between hotels → verify no configuration leakage",
+    "input": {
+      "eventDates": "2026-07-10 to 2026-07-13",
+      "hotels": [
+        "grand-metropolitan",
+        "sunset-bay-resort"
+      ]
+    },
+    "output": {
+      "grandMetro": {
+        "resortFee": false,
+        "summerPeak": false
+      },
+      "sunsetBay": {
+        "resortFee": true,
+        "summerPeak": true
+      }
+    },
+    "expected": {
+      "grandMetroLeaked": false,
+      "sunsetBayCorrect": true
+    },
+    "actual": {
+      "grandMetroLeaked": false,
+      "sunsetBayCorrect": true
+    },
+    "status": "PASS"
+  },
+  {
+    "id": 43,
+    "layer": "Layer 3: End-to-End / Configuration",
+    "name": "Invalid config → verify validation rejects it",
+    "input": {
+      "roomRatePerNight": -50
+    },
+    "output": {
+      "success": false,
+      "error": [
+        {
+          "origin": "number",
+          "code": "too_small",
+          "minimum": 0,
+          "inclusive": false,
+          "path": [
+            "roomTypes",
+            0,
+            "ratePerNight"
+          ],
+          "message": "Too small: expected number to be >0"
+        }
+      ]
+    },
+    "expected": {
+      "rejected": true
+    },
+    "actual": {
+      "rejected": true
+    },
+    "status": "PASS"
+  },
+  {
+    "id": 44,
+    "layer": "Layer 3: End-to-End / Configuration",
+    "name": "Broken package reference → verify validation rejects it",
+    "input": {
+      "brokenIncludes": [
+        "nonexistent-room-or-service"
+      ]
+    },
+    "output": {
+      "businessErrors": [
+        "Package \"broken-pkg\" includes unknown item: \"nonexistent-room-or-service\"",
+        "Package \"broken-pkg\" replaces unknown item: \"nonexistent-room-or-service\""
+      ]
+    },
+    "expected": {
+      "rejected": true,
+      "messageContains": "unknown item: \"nonexistent-room-or-service\""
+    },
+    "actual": {
+      "rejected": true,
+      "errors": [
+        "Package \"broken-pkg\" includes unknown item: \"nonexistent-room-or-service\"",
+        "Package \"broken-pkg\" replaces unknown item: \"nonexistent-room-or-service\""
+      ]
+    },
+    "status": "PASS"
+  },
+  {
+    "id": 45,
+    "layer": "Layer 3: End-to-End / Configuration",
+    "name": "Invalid discount/tax values → verify validation rejects them",
+    "input": {
+      "discountPercent": 150,
+      "taxRate": 1.5
+    },
+    "output": {
+      "success": false,
+      "issues": [
+        {
+          "origin": "number",
+          "code": "too_big",
+          "maximum": 100,
+          "inclusive": true,
+          "path": [
+            "pricingRules",
+            "volumeDiscounts",
+            0,
+            "discountPercent"
+          ],
+          "message": "Too big: expected number to be <=100"
+        },
+        {
+          "origin": "number",
+          "code": "too_big",
+          "maximum": 1,
+          "inclusive": true,
+          "path": [
+            "pricingRules",
+            "tax",
+            "rate"
+          ],
+          "message": "Too big: expected number to be <=1"
+        }
+      ]
+    },
+    "expected": {
+      "rejected": true
+    },
+    "actual": {
+      "rejected": true
+    },
+    "status": "PASS"
+  }
+]

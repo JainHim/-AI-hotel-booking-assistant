@@ -1,0 +1,309 @@
+{
+  "id": "sunset-bay-resort",
+  "hotelName": "Sunset Bay Resort & Conference Center",
+  "description": "A vibrant beachfront resort with modern conference facilities, tropical gardens, and stunning ocean views. Perfect for team retreats, leadership offsites, and incentive programs.",
+  "currency": "USD",
+  "agentPersonality": "You are a warm, enthusiastic beach resort event coordinator. You speak casually but professionally, emphasizing the unique outdoor experiences, team bonding opportunities, and relaxed tropical atmosphere. You love helping groups have unforgettable experiences.",
+  "upsellPriorities": ["beach-pavilion", "team-building", "luau-dinner", "ocean-view", "sunset-cruise"],
+
+  "roomTypes": [
+    {
+      "id": "garden-view",
+      "name": "Garden View Room",
+      "description": "Comfortable 300 sq ft room with garden views, private balcony, tropical decor",
+      "maxAvailable": 80,
+      "ratePerNight": 159,
+      "amenities": ["Complimentary WiFi", "Mini-fridge", "Coffee maker", "Private balcony", "Pool towels"],
+      "maxOccupancy": 2
+    },
+    {
+      "id": "ocean-view",
+      "name": "Ocean View Room",
+      "description": "Bright 350 sq ft room with panoramic ocean views, upgraded amenities",
+      "maxAvailable": 60,
+      "ratePerNight": 199,
+      "amenities": ["Complimentary WiFi", "Mini-fridge", "Keurig coffee maker", "Ocean-view balcony", "Pool towels", "Beach chairs"],
+      "maxOccupancy": 2
+    },
+    {
+      "id": "bungalow-suite",
+      "name": "Bungalow Suite",
+      "description": "Spacious 600 sq ft standalone bungalow with private patio, kitchenette, and garden shower",
+      "maxAvailable": 15,
+      "ratePerNight": 299,
+      "amenities": ["Complimentary WiFi", "Full kitchenette", "Private patio", "Outdoor shower", "Hammock", "Welcome fruit basket"],
+      "maxOccupancy": 4
+    }
+  ],
+
+  "eventSpaces": [
+    {
+      "id": "main-conference-hall",
+      "name": "Main Conference Hall",
+      "description": "Modern 5,000 sq ft conference hall with floor-to-ceiling windows overlooking the gardens",
+      "maxCapacity": 300,
+      "ratePerDay": 1800,
+      "pricingModel": "per_day",
+      "setupStyles": ["theater", "classroom", "banquet", "U-shape", "reception"],
+      "features": ["Natural light", "Built-in projector", "Wireless mic system", "Breakout access"]
+    },
+    {
+      "id": "breakout-1",
+      "name": "Breakout Room 1 (Palm)",
+      "description": "Bright 350 sq ft meeting room with garden views",
+      "maxCapacity": 50,
+      "ratePerDay": 450,
+      "pricingModel": "per_day",
+      "setupStyles": ["theater", "classroom", "U-shape", "boardroom"],
+      "features": ["Natural light", "Whiteboard", "TV screen"]
+    },
+    {
+      "id": "breakout-2",
+      "name": "Breakout Room 2 (Coral)",
+      "description": "Bright 350 sq ft meeting room with garden views",
+      "maxCapacity": 50,
+      "ratePerDay": 450,
+      "pricingModel": "per_day",
+      "setupStyles": ["theater", "classroom", "U-shape", "boardroom"],
+      "features": ["Natural light", "Whiteboard", "TV screen"]
+    },
+    {
+      "id": "breakout-3",
+      "name": "Breakout Room 3 (Reef)",
+      "description": "Cozy 250 sq ft meeting room ideal for small groups",
+      "maxCapacity": 30,
+      "ratePerDay": 350,
+      "pricingModel": "per_day",
+      "setupStyles": ["boardroom", "U-shape", "classroom"],
+      "features": ["Whiteboard", "TV screen"]
+    },
+    {
+      "id": "beach-pavilion",
+      "name": "Beach Pavilion",
+      "description": "Open-air beachfront pavilion with tiki torches, ocean breeze, perfect for dinners and receptions",
+      "maxCapacity": 100,
+      "ratePerDay": 1200,
+      "pricingModel": "per_event",
+      "setupStyles": ["banquet", "reception", "cocktail"],
+      "features": ["Ocean views", "Open air", "Tiki torches", "Built-in bar", "Dance floor"]
+    }
+  ],
+
+  "cateringOptions": [
+    {
+      "id": "tropical-breakfast",
+      "name": "Tropical Breakfast Buffet",
+      "description": "Fresh tropical fruits, acai bowls, pastries, eggs, local specialties, coffee & juice",
+      "pricePerPerson": 28,
+      "category": "breakfast"
+    },
+    {
+      "id": "lunch-buffet",
+      "name": "Island Lunch Buffet",
+      "description": "Fresh salads, grilled fish tacos, rice bowls, tropical desserts",
+      "pricePerPerson": 35,
+      "category": "lunch"
+    },
+    {
+      "id": "bbq-dinner",
+      "name": "Beach BBQ Dinner",
+      "description": "Grilled meats and seafood, corn on the cob, coleslaw, tropical cocktails",
+      "pricePerPerson": 55,
+      "category": "dinner"
+    },
+    {
+      "id": "seafood-buffet",
+      "name": "Seafood Buffet Dinner",
+      "description": "Fresh catch of the day, shrimp, crab legs, sides, dessert bar",
+      "pricePerPerson": 65,
+      "category": "dinner"
+    },
+    {
+      "id": "luau-dinner",
+      "name": "Hawaiian Luau Dinner",
+      "description": "Traditional luau feast with kalua pork, poi, tropical cocktails, live entertainment",
+      "pricePerPerson": 75,
+      "category": "dinner",
+      "minimumGuests": 30
+    },
+    {
+      "id": "coffee-break",
+      "name": "Coffee & Snack Break",
+      "description": "Coffee, iced tea, fresh fruit, energy bars, trail mix",
+      "pricePerPerson": 15,
+      "category": "break"
+    },
+    {
+      "id": "sunset-reception",
+      "name": "Sunset Cocktail Reception",
+      "description": "Tropical cocktails, local craft beer, passed appetizers on the terrace (2 hours)",
+      "pricePerPerson": 50,
+      "category": "reception"
+    }
+  ],
+
+  "addOns": [
+    {
+      "id": "av-basic",
+      "name": "Basic AV Package",
+      "description": "Projector, screen, wireless mic, laptop connection",
+      "pricingModel": "per_day",
+      "price": 300
+    },
+    {
+      "id": "av-full",
+      "name": "Full AV Package",
+      "description": "Dual screens, wireless presentation system, 4 mics, recording equipment, on-site tech",
+      "pricingModel": "per_day",
+      "price": 700
+    },
+    {
+      "id": "team-building",
+      "name": "Team Building Activity",
+      "description": "Choose from beach olympics, scavenger hunt, kayak relay, or sand sculpture contest (half day)",
+      "pricingModel": "per_person",
+      "price": 60
+    },
+    {
+      "id": "airport-shuttle",
+      "name": "Airport Shuttle Service",
+      "description": "Round-trip shuttle service between airport and resort",
+      "pricingModel": "per_person",
+      "price": 35
+    },
+    {
+      "id": "sunset-cruise",
+      "name": "Sunset Cruise",
+      "description": "2-hour private sunset cruise with drinks and appetizers (up to 80 guests)",
+      "pricingModel": "per_event",
+      "price": 2500
+    }
+  ],
+
+  "packages": [
+    {
+      "id": "all-day-meeting",
+      "name": "All-Day Meeting Package",
+      "description": "Full-day conference experience including Main Conference Hall, Island Lunch Buffet, morning & afternoon coffee breaks, and Basic AV",
+      "pricePerPerson": 89,
+      "includes": ["main-conference-hall", "lunch-buffet", "coffee-break", "av-basic"],
+      "replaces": ["lunch-buffet", "coffee-break", "av-basic"],
+      "minimumGuests": 20
+    }
+  ],
+
+  "pricingRules": {
+    "volumeDiscounts": [
+      {
+        "id": "room-volume-40",
+        "description": "8% discount on rooms when booking 40 or more room-nights",
+        "itemType": "rooms",
+        "minQuantity": 40,
+        "discountPercent": 8
+      },
+      {
+        "id": "room-volume-100",
+        "description": "12% discount on rooms when booking 100 or more room-nights",
+        "itemType": "rooms",
+        "minQuantity": 100,
+        "discountPercent": 12
+      }
+    ],
+    "seasonalMultipliers": [
+      {
+        "id": "peak-summer",
+        "name": "Peak Season (Summer)",
+        "months": [6, 7, 8],
+        "multiplier": 1.25,
+        "appliesTo": ["rooms", "event_spaces"]
+      },
+      {
+        "id": "off-peak-winter",
+        "name": "Winter Value Season",
+        "months": [12, 1, 2],
+        "multiplier": 0.90,
+        "appliesTo": ["rooms"]
+      }
+    ],
+    "lengthOfStayDiscounts": [
+      {
+        "id": "los-4",
+        "minNights": 4,
+        "discountPercent": 8,
+        "description": "8% discount on rooms for stays of 4 or more nights"
+      },
+      {
+        "id": "los-7",
+        "minNights": 7,
+        "discountPercent": 12,
+        "description": "12% discount on rooms for stays of 7 or more nights"
+      }
+    ],
+    "complimentaryRooms": {
+      "enabled": true,
+      "paidRoomNightsPerComp": 50
+    },
+    "fees": {
+      "serviceChargePercent": 0.20,
+      "resortFeePerRoomPerNight": 25,
+      "serviceChargeAppliesTo": ["catering"]
+    },
+    "tax": {
+      "rate": 0.115,
+      "appliesTo": ["rooms", "event_spaces", "catering", "addons", "service_charge", "resort_fee"]
+    }
+  },
+
+  "negotiation": {
+    "enabled": true,
+    "maxAdditionalDiscountPercent": 7,
+    "rules": [
+      {
+        "id": "pavilion-waiver",
+        "description": "Complimentary Beach Pavilion when catering spend exceeds $5,000",
+        "trigger": {
+          "minCateringSpend": 5000
+        },
+        "benefit": {
+          "type": "waive_item",
+          "itemId": "beach-pavilion",
+          "description": "Complimentary Beach Pavilion for your event"
+        }
+      },
+      {
+        "id": "team-building-comp",
+        "description": "Complimentary team building activity when booking 80+ room-nights",
+        "trigger": {
+          "minRoomNights": 80
+        },
+        "benefit": {
+          "type": "comp_item",
+          "itemId": "team-building",
+          "description": "Complimentary team building activity for all attendees"
+        }
+      },
+      {
+        "id": "room-discount-group",
+        "description": "Additional 5% room discount for total spend over $30,000",
+        "trigger": {
+          "minTotalSpend": 30000
+        },
+        "benefit": {
+          "type": "percentage_discount",
+          "discountPercent": 5,
+          "description": "Additional 5% group loyalty discount on room charges"
+        }
+      }
+    ]
+  },
+
+  "policies": {
+    "minimumRooms": 8,
+    "attritionAllowancePercent": 25,
+    "cancellationPolicy": "Full refund if cancelled 45+ days prior. 50% refund 15-44 days. No refund within 14 days.",
+    "depositRequired": "20% deposit at contract signing. Remaining balance due 7 days prior to arrival.",
+    "checkInTime": "4:00 PM",
+    "checkOutTime": "11:00 AM",
+    "groupContactEmail": "events@sunsetbayresort.com"
+  }
+}
